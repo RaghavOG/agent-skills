@@ -56,6 +56,28 @@ For tools without skill support, add this to `AGENTS.md`:
 | [`deploy-checklist`](skills/deploy-checklist/SKILL.md) | Run a pre-deploy and post-deploy checklist: readiness checks, smoke tests, monitoring and a rollback plan. |
 | [`readme-polish`](skills/readme-polish/SKILL.md) | Write or improve a README so a newcomer can understand, install and run the project in minutes. |
 
+## Famous community skills
+
+These are popular skills from other authors. They're linked here rather than copied, so you install each one from its original repo, where the author keeps it up to date.
+
+| Skill | What it does | Install |
+|---|---|---|
+| [Superpowers](https://github.com/obra/superpowers) | Full dev workflow: brainstorm, plan, TDD, debugging, code review | `/plugin marketplace add obra/superpowers` |
+| [Caveman](https://github.com/JuliusBrussee/caveman) | Terse caveman-style replies that cut output tokens by about 75% | `npx skills add JuliusBrussee/caveman` |
+| [Ponytail](https://github.com/DietrichGebert/ponytail) | Pushes agents to write less code (lite, full and ultra modes) | `/plugin marketplace add DietrichGebert/ponytail` |
+| [Matt Pocock's skills](https://github.com/mattpocock/skills) | Includes a popular handoff skill and TypeScript-focused skills | `npx skills add mattpocock/skills` |
+| [Anthropic official skills](https://github.com/anthropics/skills) | skill-creator, frontend-design, mcp-builder, webapp-testing, docx/pdf/pptx/xlsx | `/plugin marketplace add anthropics/skills` |
+| [Karpathy guidelines](https://github.com/forrestchang/andrej-karpathy-skills) | Four behavior rules against common LLM coding mistakes | `/plugin marketplace add forrestchang/andrej-karpathy-skills` |
+| [Addy Osmani agent-skills](https://github.com/addyosmani/agent-skills) | 24 software lifecycle skills, each with verification gates | `npx skills add addyosmani/agent-skills` |
+| [Vercel agent skills](https://github.com/vercel-labs/agent-skills) | React and Next.js best practices | `npx skills add vercel-labs/agent-skills` |
+| [Supabase agent skills](https://github.com/supabase/agent-skills) | Postgres best practices | `npx skills add supabase/agent-skills` |
+| [Trail of Bits skills](https://github.com/trailofbits/skills) | Security auditing and static analysis | `/plugin marketplace add trailofbits/skills` |
+| [Graphify](https://github.com/safishamsi/graphify) | Builds a knowledge-graph map of a large or legacy codebase | see repo |
+
+Bigger directories: [awesome-agent-skills (VoltAgent)](https://github.com/VoltAgent/awesome-agent-skills), [antigravity-awesome-skills](https://github.com/sickn33/antigravity-awesome-skills), [skills.sh](https://skills.sh).
+
+> These are third-party skills. Read a skill's `SKILL.md` and any scripts before you install it.
+
 ## How a skill works
 
 Each skill is a folder with a `SKILL.md` file:
