@@ -1,0 +1,11 @@
+{
+  "name": "agent-skills",
+  "owner": { "name": "RaghavOG" },
+  "plugins": [
+    {
+      "name": "agent-skills",
+      "source": "./",
+      "description": "30 practical agent skills for developers, starting with handoff for when an agent hits its usage limit."
+    }
+  ]
+}
