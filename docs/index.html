@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill Builder</title>
+<meta name="description" content="Build a SKILL.md for Claude Code, Codex, Cursor and other AI agents. Free, runs in your browser.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{
+  --bg:#f7f6f2;--panel:#ffffff;--text:#1d1c1a;--muted:#6b6862;--line:#e4e1da;
+  --accent:#c2562f;--accent-soft:#f6e3da;--ok:#2f7d4f;--warn:#b7791f;--bad:#b3392f;
+  --code:#f1efe9;--radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#171614;--panel:#211f1c;--text:#ece9e3;--muted:#a19d95;--line:#35322d;
+    --accent:#e07a52;--accent-soft:#3a271f;--ok:#5cbf85;--warn:#e0b050;--bad:#e5786d;--code:#1b1a17;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#171614;--panel:#211f1c;--text:#ece9e3;--muted:#a19d95;--line:#35322d;
+  --accent:#e07a52;--accent-soft:#3a271f;--ok:#5cbf85;--warn:#e0b050;--bad:#e5786d;--code:#1b1a17;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px 16px 8px;max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:24px;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--muted)}
+header nav{display:flex;gap:8px;align-items:center}
+a{color:var(--accent)}
+main{max-width:1240px;margin:0 auto;padding:8px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card h2{font-size:15px;margin:0 0 10px}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
+.hint{font-weight:400;color:var(--muted);font-size:12px}
+input,textarea,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+textarea{min-height:70px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.row{display:flex;gap:8px;align-items:center}
+.row > *{flex:1}
+.list-item{display:flex;gap:6px;margin-bottom:6px}
+.list-item input{flex:1}
+button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.small{padding:4px 9px;font-size:13px}
+button.icon{padding:4px 10px;flex:0 0 auto}
+.counter{font-size:12px;color:var(--muted);text-align:right;margin-top:2px}
+.counter.bad{color:var(--bad)}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:13px}
+.checks li::before{display:inline-block;width:18px;font-weight:700}
+.checks li.ok::before{content:"✓";color:var(--ok)}
+.checks li.warn::before{content:"!";color:var(--warn)}
+.checks li.bad::before{content:"✕";color:var(--bad)}
+.score{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--code);border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent);transition:width .2s}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;max-height:560px;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;word-break:break-word;margin:0}
+.sticky{position:sticky;top:12px;display:grid;gap:16px;align-self:start}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button[aria-selected="true"]{background:var(--accent-soft);border-color:var(--accent)}
+details summary{cursor:pointer;font-weight:600;font-size:13px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Skill Builder</h1>
+    <p>Make a <code>SKILL.md</code> for Claude Code, Codex, Cursor, Gemini CLI and Antigravity. Everything stays in your browser.</p>
+  </div>
+  <nav>
+    <button class="small" id="themeBtn" type="button">Theme</button>
+    <a href="https://github.com/RaghavOG/agent-skills">GitHub repo</a>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <div class="card">
+      <h2>Start from</h2>
+      <div class="row">
+        <select id="preset" aria-label="Start from a template">
+          <option value="">Blank skill</option>
+          <optgroup label="Templates">
+            <option value="tpl:workflow">Workflow (step by step)</option>
+            <option value="tpl:checklist">Checklist</option>
+            <option value="tpl:style">Style / conventions guide</option>
+          </optgroup>
+          <optgroup label="From this repo" id="repoSkills"></optgroup>
+        </select>
+        <button type="button" id="loadBtn" class="icon">Load</button>
+      </div>
+      <p class="hint" id="loadMsg"></p>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>1. Identity</h2>
+      <label for="name">Name <span class="hint">lowercase, numbers and hyphens, max 64</span></label>
+      <input id="name" placeholder="e.g. api-error-handler" maxlength="64" autocomplete="off">
+      <label for="desc">Description <span class="hint">what it does AND when to use it. The agent reads only this to decide when to load the skill</span></label>
+      <textarea id="desc" maxlength="1024" placeholder="Writes consistent API error responses... Use when adding endpoints, handling exceptions, or when the user mentions error codes."></textarea>
+      <div class="counter" id="descCount">0 / 1024</div>
+      <label for="title">Heading <span class="hint">optional, defaults to the name</span></label>
+      <input id="title" placeholder="API error handler">
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>2. Instructions</h2>
+      <label for="purpose">Purpose / context <span class="hint">1-3 sentences</span></label>
+      <textarea id="purpose" placeholder="Why this skill exists and what good looks like."></textarea>
+
+      <label>Steps <span class="hint">the agent follows these in order</span></label>
+      <div id="steps"></div>
+      <button type="button" class="small" data-add="steps">+ Add step</button>
+
+      <label>Rules <span class="hint">always / never</span></label>
+      <div id="rules"></div>
+      <button type="button" class="small" data-add="rules">+ Add rule</button>
+
+      <label for="example">Example / template <span class="hint">optional code or output format, shown in a code block</span></label>
+      <textarea id="example" style="font-family:ui-monospace,Consolas,monospace;min-height:90px"></textarea>
+      <label for="exampleLang">Code block language</label>
+      <input id="exampleLang" placeholder="markdown, bash, python…">
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>3. Advanced (optional)</h2>
+      <label for="tools">Allowed tools <span class="hint">Claude Code only, comma-separated, e.g. Read, Grep, Bash(git:*)</span></label>
+      <input id="tools" placeholder="Leave empty to allow the defaults">
+      <label for="extra">Extra markdown <span class="hint">appended as-is</span></label>
+      <textarea id="extra"></textarea>
+      <label for="testPrompts">Test prompts <span class="hint">one per line; prompts that should trigger this skill (not written to SKILL.md)</span></label>
+      <textarea id="testPrompts" placeholder="add error handling to the users endpoint"></textarea>
+    </div>
+  </section>
+
+  <aside class="sticky">
+    <div class="card">
+      <h2>Quality check</h2>
+      <div class="score"><div class="bar"><span id="scoreBar" style="width:0"></span></div><strong id="scoreNum">0%</strong></div>
+      <ul class="checks" id="checks"></ul>
+    </div>
+
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="preview">SKILL.md</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="install">Install</button>
+      </div>
+      <pre id="preview"></pre>
+      <div id="install" hidden>
+        <p><strong>Claude Code (personal):</strong> unzip into <code>~/.claude/skills/</code> so you get <code>~/.claude/skills/<span class="nm">name</span>/SKILL.md</code>.</p>
+        <p><strong>Claude Code (one project):</strong> put it in <code>.claude/skills/<span class="nm">name</span>/</code> in the repo.</p>
+        <p><strong>claude.ai:</strong> Settings → Capabilities → Skills → upload the zip.</p>
+        <p><strong>Codex, Cursor, Gemini CLI, Antigravity:</strong> put it in that tool's skills folder, or paste the body into <code>AGENTS.md</code>.</p>
+        <p><strong>Share it:</strong> open a PR adding <code>skills/<span class="nm">name</span>/</code> to <a href="https://github.com/RaghavOG/agent-skills">agent-skills</a>.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" id="zipBtn">Download .zip</button>
+        <button type="button" id="mdBtn">Download SKILL.md</button>
+        <button type="button" id="copyBtn">Copy</button>
+        <button type="button" id="resetBtn">Reset</button>
+      </div>
+    </div>
+  </aside>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const RAW = "https://raw.githubusercontent.com/RaghavOG/agent-skills/main/skills/";
+const REPO_SKILLS = ["handoff","resume-from-handoff","context-budget","agents-md-sync","decision-log","commit-craft","pr-describer","merge-conflict-resolver","changelog-release","repro-first","log-detective","flaky-test-hunter","perf-profiler","onboard-repo","dead-code-sweeper","legacy-refactor","secrets-guard","dependency-upgrader","env-config-auditor","api-contract","db-migration-safe","sql-query-optimizer","error-handling-standard","rag-eval","prompt-versioning","llm-cost-tracker","dockerize","ci-pipeline","deploy-checklist","readme-polish"];
+const TEMPLATES = {
+  workflow:{name:"my-workflow",desc:"Does X step by step. Use when the user asks to X, mentions Y, or when Z happens.",purpose:"Explain the goal and what a good result looks like.",steps:["Gather context: read the relevant files and run `git status`.","Do the main work in small, verifiable steps.","Verify: run tests or the command that proves it works.","Report the result in a few lines, including anything not verified."],rules:["Ask before destructive or irreversible actions.","Never invent commands or results."]},
+  checklist:{name:"my-checklist",desc:"Runs a checklist before X. Use before X, when the user says check, verify, or ready to ship.",purpose:"Make sure nothing is missed before X.",steps:["[ ] Item one","[ ] Item two","[ ] Item three","Report which items passed, failed or were skipped."],rules:["Mark an item done only after checking it, not by assumption."]},
+  style:{name:"my-conventions",desc:"Applies our team's conventions for X. Use whenever writing or reviewing X code.",purpose:"Keep X consistent across the codebase.",steps:["Before writing, look at two existing examples in the repo and match them."],rules:["Naming: ...","File layout: ...","Error handling: ...","Tests: ..."]}
+};
+const fields = ["name","desc","title","purpose","example","exampleLang","tools","extra","testPrompts"];
+const lists = {steps:[], rules:[]};
+const STORE = "skill-builder-draft";
+
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1600)}
+function slug(s){return s.toLowerCase().trim().replace(/[^a-z0-9-]+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"").slice(0,64)}
+function yamlStr(s){
+  s = s.replace(/\s+/g," ").trim();
+  return /[:#\[\]{}&*!|>'"%@`,]|^[-?]/.test(s) ? JSON.stringify(s) : s;
+}
+
+function renderList(key){
+  const box = $("#"+key);
+  box.innerHTML = "";
+  lists[key].forEach((v,i)=>{
+    const row = document.createElement("div"); row.className="list-item";
+    const inp = document.createElement("input"); inp.value=v;
+    inp.setAttribute("aria-label", `${key} ${i+1}`);
+    inp.placeholder = key==="steps" ? `Step ${i+1}` : "Always / never …";
+    inp.addEventListener("input",()=>{lists[key][i]=inp.value;update()});
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();lists[key].splice(i+1,0,"");renderList(key);box.children[i+1].querySelector("input").focus()}});
+    const up = btn("↑",()=>{if(i>0){[lists[key][i-1],lists[key][i]]=[lists[key][i],lists[key][i-1]];renderList(key);update()}},"Move up");
+    const del = btn("✕",()=>{lists[key].splice(i,1);renderList(key);update()},"Remove");
+    row.append(inp,up,del); box.append(row);
+  });
+}
+function btn(t,fn,label){const b=document.createElement("button");b.type="button";b.className="icon";b.textContent=t;b.title=label;b.setAttribute("aria-label",label);b.onclick=fn;return b}
+
+function val(id){return $("#"+id).value}
+function build(){
+  const name = slug(val("name")) || "my-skill";
+  const desc = val("desc").trim() || "Describe what this skill does and when to use it.";
+  let fm = `---\nname: ${name}\ndescription: ${yamlStr(desc)}\n`;
+  if (val("tools").trim()) fm += `allowed-tools: ${val("tools").trim()}\n`;
+  fm += `---\n\n`;
+  let body = `# ${val("title").trim() || name.replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase())}\n`;
+  if (val("purpose").trim()) body += `\n${val("purpose").trim()}\n`;
+  const steps = lists.steps.map(s=>s.trim()).filter(Boolean);
+  if (steps.length) body += `\n## Steps\n` + steps.map((s,i)=> /^\[[ x]\]/.test(s) ? `- ${s}` : `${i+1}. ${s}`).join("\n") + "\n";
+  const rules = lists.rules.map(s=>s.trim()).filter(Boolean);
+  if (rules.length) body += `\n## Rules\n` + rules.map(r=>`- ${r}`).join("\n") + "\n";
+  if (val("example").trim()) body += `\n## Example\n\`\`\`${val("exampleLang").trim()}\n${val("example").replace(/\s+$/,"")}\n\`\`\`\n`;
+  if (val("extra").trim()) body += `\n${val("extra").trim()}\n`;
+  return fm + body;
+}
+
+function checks(){
+  const n = val("name"), d = val("desc").trim(), s = slug(n);
+  const steps = lists.steps.filter(x=>x.trim()).length, rules = lists.rules.filter(x=>x.trim()).length;
+  const md = build(), lines = md.split("\n").length;
+  const out = [];
+  const add=(lvl,msg,w=1)=>out.push({lvl,msg,w});
+  if(!n.trim()) add("bad","Add a name",2);
+  else if(n!==s) add("warn",`Name will be saved as "${s}" (lowercase and hyphens only)`,2);
+  else add("ok","Valid name",2);
+  if(d.length<40) add("bad","Description is too short: say what the skill does and when to use it",3);
+  else if(d.length>1024) add("bad","Description is over 1024 characters",3);
+  else add("ok","Description length is good",3);
+  if(/\b(use (it )?when|use for|use before|use after|whenever|trigger)/i.test(d)) add("ok","Description says when to use it",3);
+  else add("warn",'Add "Use when …" with words a user would actually type',3);
+  if(/^(i |you |this skill (will )?help)/i.test(d)) add("warn","Write the description in third person (\"Generates…\", not \"I can…\")",1);
+  if(steps>=2) add("ok",`${steps} steps`,2); else add("warn","Add at least 2 concrete steps",2);
+  if(rules>=1) add("ok",`${rules} rule${rules>1?"s":""}`,1); else add("warn","Add at least one always/never rule",1);
+  if(/`[^`]+`/.test(md.split("---").slice(2).join("---"))) add("ok","Includes exact commands, paths or names",1); else add("warn","Use `backticks` for exact commands, paths and names",1);
+  if(lines>500) add("bad",`${lines} lines: move details into separate reference files`,2);
+  else if(lines>200) add("warn",`${lines} lines: shorter skills are followed more reliably`,2);
+  else add("ok",`${lines} lines, a good length`,2);
+  if(/(api[_-]?key|secret|password|token)\s*[:=]\s*\S{8,}/i.test(md)) add("bad","Looks like a secret value; never put secrets in a skill",3);
+  const tp = val("testPrompts").split("\n").filter(x=>x.trim()).length;
+  if(tp>=3) add("ok",`${tp} test prompts written`,1); else add("warn","Write 3 test prompts and check the skill triggers on each",1);
+  return out;
+}
+
+function update(){
+  $("#preview").textContent = build();
+  const dl = val("desc").length, c = $("#descCount");
+  c.textContent = `${dl} / 1024`; c.classList.toggle("bad", dl>1024);
+  document.querySelectorAll(".nm").forEach(e=>e.textContent=slug(val("name"))||"my-skill");
+  const cs = checks(), total = cs.reduce((a,x)=>a+x.w,0), got = cs.reduce((a,x)=>a+(x.lvl==="ok"?x.w:x.lvl==="warn"?x.w*0.4:0),0);
+  const pct = Math.round(got/total*100);
+  $("#scoreBar").style.width = pct+"%"; $("#scoreNum").textContent = pct+"%";
+  $("#checks").innerHTML = ""; cs.forEach(x=>{const li=document.createElement("li");li.className=x.lvl;li.textContent=x.msg;$("#checks").append(li)});
+  save();
+}
+
+function state(){const o={};fields.forEach(f=>o[f]=val(f));o.steps=lists.steps;o.rules=lists.rules;return o}
+function apply(o){
+  fields.forEach(f=>$("#"+f).value=o[f]||"");
+  lists.steps=[...(o.steps||[])]; lists.rules=[...(o.rules||[])];
+  if(!lists.steps.length) lists.steps=[""]; if(!lists.rules.length) lists.rules=[""];
+  renderList("steps"); renderList("rules"); update();
+}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state()))}catch{}}
+function restore(){try{const s=localStorage.getItem(STORE);if(s)return JSON.parse(s)}catch{}return null}
+
+function parseSkill(md){
+  const o={steps:[],rules:[]};
+  const m = md.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  let body = md;
+  if(m){
+    const fm=m[1]; body=m[2];
+    const nm=fm.match(/^name:\s*(.+)$/m); if(nm)o.name=nm[1].trim();
+    const ds=fm.match(/^description:\s*(.+)$/m); if(ds){let v=ds[1].trim();try{if(v.startsWith('"'))v=JSON.parse(v)}catch{} o.desc=v}
+    const at=fm.match(/^allowed-tools:\s*(.+)$/m); if(at)o.tools=at[1].trim();
+  }
+  const h=body.match(/^#\s+(.+)$/m); if(h){o.title=h[1].trim(); body=body.replace(h[0],"")}
+  o.extra = body.trim();
+  return o;
+}
+
+async function load(){
+  const v=$("#preset").value, msg=$("#loadMsg");
+  if(!v){apply({});msg.textContent="";return}
+  if(v.startsWith("tpl:")){apply(TEMPLATES[v.slice(4)]);msg.textContent="Template loaded. Replace the placeholder text with your own.";return}
+  msg.textContent="Loading…";
+  try{
+    const r=await fetch(RAW+v+"/SKILL.md"); if(!r.ok) throw new Error(r.status);
+    apply(parseSkill(await r.text()));
+    msg.textContent=`Loaded "${v}". Its body is under Advanced → Extra markdown; rename it before you use it as your own.`;
+  }catch(e){msg.textContent="Couldn't load that skill from GitHub. Check your connection and try again."}
+}
+
+function download(blob,fname){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fname;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
+// wire up
+REPO_SKILLS.forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;$("#repoSkills").append(o)});
+fields.forEach(f=>$("#"+f).addEventListener("input",update));
+document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const k=b.dataset.add;lists[k].push("");renderList(k);$("#"+k).lastChild.querySelector("input").focus();update()});
+$("#loadBtn").onclick=load;
+$("#copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(build());toast("Copied")}catch{toast("Copy failed: select the text and copy it manually")}};
+$("#mdBtn").onclick=()=>download(new Blob([build()],{type:"text/markdown"}),"SKILL.md");
+$("#zipBtn").onclick=async()=>{
+  const n=slug(val("name"))||"my-skill";
+  if(typeof JSZip==="undefined"){download(new Blob([build()],{type:"text/markdown"}),"SKILL.md");toast("Zip library didn't load, so this saved SKILL.md instead");return}
+  const z=new JSZip(); z.folder(n).file("SKILL.md",build());
+  download(await z.generateAsync({type:"blob"}),n+".zip"); toast("Downloaded "+n+".zip");
+};
+$("#resetBtn").onclick=()=>{if(confirm("Clear everything?")){apply({});$("#preset").value=""}};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b));
+  $("#preview").hidden=b.dataset.tab!=="preview"; $("#install").hidden=b.dataset.tab!=="install";
+});
+$("#themeBtn").onclick=()=>{
+  const r=document.documentElement, dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme=dark?"light":"dark"; try{localStorage.setItem("skill-builder-theme",r.dataset.theme)}catch{}
+};
+try{const t=localStorage.getItem("skill-builder-theme");if(t)document.documentElement.dataset.theme=t}catch{}
+apply(restore()||{});
+</script>
+</body>
+</html>

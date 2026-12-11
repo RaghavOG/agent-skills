@@ -4,6 +4,26 @@
 
 The headline skill is **`handoff`**. Agents often stop mid-task when they hit usage limits, and switching to another agent used to mean explaining the whole project again. With `handoff`, the agent keeps a `HANDOFF.md` up to date as it works, and `resume-from-handoff` lets the next agent continue from it.
 
+**[Skill Builder UI](https://raghavog.github.io/agent-skills/):** build your own `SKILL.md` in the browser, with templates, a quality check, and zip download.
+
+## What's inside
+
+| Folder | What it holds |
+|---|---|
+| `skills/` | 30 skills (listed below) |
+| `commands/` | Slash commands: `/handoff`, `/resume`, `/new-skill` |
+| `agents/` | Subagents: `code-reviewer`, `test-writer`, `codebase-explainer` |
+| `hooks/` | A `Stop` hook that asks the agent to refresh a stale `HANDOFF.md`, and a `PreCompact` reminder |
+| `statusline/` | A context meter that warns at 80% to write a handoff |
+| `output-styles/` | `Concise Engineer` for short answers that use fewer tokens |
+| `templates/` | Starter `AGENTS.md`, `CLAUDE.md` and `HANDOFF.md` files |
+| `docs/` | The Skill Builder web app |
+
+The plugin install picks up the skills, commands, agents and hooks automatically. The hooks only run in repos that already have a `HANDOFF.md`. To use the status line, add this to `~/.claude/settings.json`:
+```json
+{ "statusLine": { "type": "command", "command": "node /path/to/agent-skills/statusline/context-meter.js" } }
+```
+
 ## Install
 
 **Claude Code (plugin)**
