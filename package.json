@@ -1,0 +1,11 @@
+{
+  "name": "agent-skills",
+  "version": "2.0.0",
+  "description": "Skills, agents, rules, hooks, memory and security scanning for AI coding agents.",
+  "license": "MIT",
+  "bin": { "agent-skills": "scripts/install.js" },
+  "files": ["skills", "agents", "commands", "rules", "hooks", "scripts", "statusline", "output-styles", "templates", "catalog.json"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node scripts/test.js", "guard": "node scripts/agent-guard.js ." },
+  "repository": "github:RaghavOG/agent-skills"
+}

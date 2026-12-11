@@ -1,6 +1,6 @@
 {
   "name": "agent-skills",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "30 practical agent skills for developers: handoff between AI agents, git, debugging, security, APIs, RAG/LLM apps, Docker, CI and deploys.",
   "author": { "name": "RaghavOG" },
   "repository": "https://github.com/RaghavOG/agent-skills",

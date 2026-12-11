@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "categories": {
+    "workflow": { "title": "Workflow & memory", "skills": ["engineering-loop", "handoff", "resume-from-handoff", "continuous-learning", "context-budget", "research-first", "agents-md-sync", "decision-log"] },
+    "git": { "title": "Git & collaboration", "skills": ["commit-craft", "pr-describer", "merge-conflict-resolver", "changelog-release"] },
+    "debugging": { "title": "Debugging & reliability", "skills": ["repro-first", "log-detective", "flaky-test-hunter", "perf-profiler"] },
+    "codebase": { "title": "Codebase understanding", "skills": ["onboard-repo", "dead-code-sweeper", "legacy-refactor"] },
+    "security": { "title": "Security & dependencies", "skills": ["agent-security-audit", "secrets-guard", "dependency-upgrader", "env-config-auditor"] },
+    "backend": { "title": "APIs, data & backend", "skills": ["api-contract", "db-migration-safe", "sql-query-optimizer", "error-handling-standard"] },
+    "ai": { "title": "AI / LLM apps", "skills": ["rag-eval", "prompt-versioning", "llm-cost-tracker"] },
+    "ship": { "title": "Ship & operate", "skills": ["dockerize", "ci-pipeline", "deploy-checklist", "readme-polish"] }
+  },
+  "profiles": {
+    "minimal": { "categories": ["workflow"], "agents": ["planner", "code-reviewer"], "commands": ["handoff", "resume", "plan", "verify"], "rules": ["common"] },
+    "standard": { "categories": ["workflow", "git", "debugging", "codebase", "security"], "agents": ["planner", "code-reviewer", "security-reviewer", "build-fixer", "test-writer"], "commands": "*", "rules": ["common"] },
+    "full": { "categories": "*", "agents": "*", "commands": "*", "rules": ["common"] }
+  }
+}
