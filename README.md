@@ -12,7 +12,7 @@ plan -> test -> implement -> review -> verify -> remember -> improve
 
 | Included | Count | What it gives you |
 |---|---:|---|
-| Skills | 34 | Workflow, git, debugging, security, backend, AI apps, shipping |
+| Skills | 47 | Workflow, git, debugging, security, backend, AI apps, shipping, YouTube, Instagram, automation |
 | Agents | 9 | Planner, architect, reviewers, build fixer, test writer, and more |
 | Commands | 8 | `/loop`, `/plan`, `/verify`, `/handoff`, `/resume`, `/learn`, `/audit`, `/new-skill` |
 | Rules | 4 packs | Always-on standards: common, TypeScript, Python, Go |
@@ -53,75 +53,103 @@ Pick one install path per tool. Don't use both the plugin and the installer for 
 
 | Skill | What it does |
 |---|---|
-| [`engineering-loop`](skills/engineering-loop/SKILL.md) | Run every non-trivial coding task through plan, test, implement, review, verify, remember, improve. |
-| [`handoff`](skills/handoff/SKILL.md) | Maintain a HANDOFF.md so any AI agent (Claude, Codex, Cursor, Antigravity) can resume this work if the session stops from usage limits, crashes or tool switches. |
-| [`resume-from-handoff`](skills/resume-from-handoff/SKILL.md) | Resume work left by a previous AI agent session by reading HANDOFF.md, verifying it against the real repo state, and continuing from the next step. |
-| [`continuous-learning`](skills/continuous-learning/SKILL.md) | Capture lessons learned during work (gotchas, fixes, user preferences, project quirks) into .agent/learnings.md and promote repeated ones into rules or skills. |
-| [`context-budget`](skills/context-budget/SKILL.md) | Work efficiently inside limited context and usage budgets: read narrowly, checkpoint progress, avoid token-heavy habits. |
-| [`research-first`](skills/research-first/SKILL.md) | Research before building: check existing code, libraries, docs and prior art before writing new code. |
-| [`agents-md-sync`](skills/agents-md-sync/SKILL.md) | Create and keep in sync the instruction files different AI coding tools read: AGENTS.md, CLAUDE.md, GEMINI.md, .cursorrules / .cursor/rules, .github/copilot-instructions.md. |
-| [`decision-log`](skills/decision-log/SKILL.md) | Record architecture and technical decisions as lightweight ADRs in docs/decisions so future humans and agents know why things are the way they are. |
+| [`engineering-loop`](skills/workflow/engineering-loop/SKILL.md) | Run every non-trivial coding task through plan, test, implement, review, verify, remember, improve. |
+| [`handoff`](skills/workflow/handoff/SKILL.md) | Maintain a HANDOFF.md so any AI agent (Claude, Codex, Cursor, Antigravity) can resume this work if the session stops from usage limits, crashes or tool switches. |
+| [`resume-from-handoff`](skills/workflow/resume-from-handoff/SKILL.md) | Resume work left by a previous AI agent session by reading HANDOFF.md, verifying it against the real repo state, and continuing from the next step. |
+| [`continuous-learning`](skills/workflow/continuous-learning/SKILL.md) | Capture lessons learned during work (gotchas, fixes, user preferences, project quirks) into .agent/learnings.md and promote repeated ones into rules or skills. |
+| [`context-budget`](skills/workflow/context-budget/SKILL.md) | Work efficiently inside limited context and usage budgets: read narrowly, checkpoint progress, avoid token-heavy habits. |
+| [`research-first`](skills/workflow/research-first/SKILL.md) | Research before building: check existing code, libraries, docs and prior art before writing new code. |
+| [`agents-md-sync`](skills/workflow/agents-md-sync/SKILL.md) | Create and keep in sync the instruction files different AI coding tools read: AGENTS.md, CLAUDE.md, GEMINI.md, .cursorrules / .cursor/rules, .github/copilot-instructions.md. |
+| [`decision-log`](skills/workflow/decision-log/SKILL.md) | Record architecture and technical decisions as lightweight ADRs in docs/decisions so future humans and agents know why things are the way they are. |
 
 ### Git & collaboration  `category:git`
 
 | Skill | What it does |
 |---|---|
-| [`commit-craft`](skills/commit-craft/SKILL.md) | Write clean, atomic git commits with Conventional Commit messages and split large mixed diffs into logical commits. |
-| [`pr-describer`](skills/pr-describer/SKILL.md) | Write a clear pull request title and description: why, what changed, risk, test plan, screenshots. |
-| [`merge-conflict-resolver`](skills/merge-conflict-resolver/SKILL.md) | Resolve git merge and rebase conflicts safely by understanding the intent of both sides. |
-| [`changelog-release`](skills/changelog-release/SKILL.md) | Prepare a release: pick the semver bump, update CHANGELOG.md in Keep a Changelog format, bump versions, and draft release notes. |
+| [`commit-craft`](skills/git/commit-craft/SKILL.md) | Write clean, atomic git commits with Conventional Commit messages and split large mixed diffs into logical commits. |
+| [`pr-describer`](skills/git/pr-describer/SKILL.md) | Write a clear pull request title and description: why, what changed, risk, test plan, screenshots. |
+| [`merge-conflict-resolver`](skills/git/merge-conflict-resolver/SKILL.md) | Resolve git merge and rebase conflicts safely by understanding the intent of both sides. |
+| [`changelog-release`](skills/git/changelog-release/SKILL.md) | Prepare a release: pick the semver bump, update CHANGELOG.md in Keep a Changelog format, bump versions, and draft release notes. |
 
 ### Debugging & reliability  `category:debugging`
 
 | Skill | What it does |
 |---|---|
-| [`repro-first`](skills/repro-first/SKILL.md) | Before fixing any bug, write a minimal reproduction (ideally a failing test) and confirm it fails, then fix and confirm it passes. |
-| [`log-detective`](skills/log-detective/SKILL.md) | Triage errors, stack traces and logs down to a root-cause hypothesis and next check. |
-| [`flaky-test-hunter`](skills/flaky-test-hunter/SKILL.md) | Find and fix nondeterministic (flaky) tests. |
-| [`perf-profiler`](skills/perf-profiler/SKILL.md) | Improve performance by measuring first: profile, find the real bottleneck, optimize, and report before/after numbers. |
+| [`repro-first`](skills/debugging/repro-first/SKILL.md) | Before fixing any bug, write a minimal reproduction (ideally a failing test) and confirm it fails, then fix and confirm it passes. |
+| [`log-detective`](skills/debugging/log-detective/SKILL.md) | Triage errors, stack traces and logs down to a root-cause hypothesis and next check. |
+| [`flaky-test-hunter`](skills/debugging/flaky-test-hunter/SKILL.md) | Find and fix nondeterministic (flaky) tests. |
+| [`perf-profiler`](skills/debugging/perf-profiler/SKILL.md) | Improve performance by measuring first: profile, find the real bottleneck, optimize, and report before/after numbers. |
 
 ### Codebase understanding  `category:codebase`
 
 | Skill | What it does |
 |---|---|
-| [`onboard-repo`](skills/onboard-repo/SKILL.md) | Understand an unfamiliar codebase fast and produce an architecture map plus a how-to-run guide. |
-| [`dead-code-sweeper`](skills/dead-code-sweeper/SKILL.md) | Find and safely remove unused files, functions, exports and dependencies. |
-| [`legacy-refactor`](skills/legacy-refactor/SKILL.md) | Refactor untested or legacy code safely: add characterization tests first, then change structure in small verified steps. |
+| [`onboard-repo`](skills/codebase/onboard-repo/SKILL.md) | Understand an unfamiliar codebase fast and produce an architecture map plus a how-to-run guide. |
+| [`dead-code-sweeper`](skills/codebase/dead-code-sweeper/SKILL.md) | Find and safely remove unused files, functions, exports and dependencies. |
+| [`legacy-refactor`](skills/codebase/legacy-refactor/SKILL.md) | Refactor untested or legacy code safely: add characterization tests first, then change structure in small verified steps. |
 
 ### Security & dependencies  `category:security`
 
 | Skill | What it does |
 |---|---|
-| [`agent-security-audit`](skills/agent-security-audit/SKILL.md) | Audit an AI agent setup for security risks: secrets in configs, over-broad permissions, risky hooks, untrusted MCP servers, and prompt-injection text in skills or agent files. |
-| [`secrets-guard`](skills/secrets-guard/SKILL.md) | Detect leaked secrets (API keys, tokens, passwords, private keys) in code, config and git history, and guide safe removal and rotation. |
-| [`dependency-upgrader`](skills/dependency-upgrader/SKILL.md) | Upgrade dependencies safely, including major versions, by reading changelogs, applying migrations, and verifying with tests. |
-| [`env-config-auditor`](skills/env-config-auditor/SKILL.md) | Audit environment configuration: make .env.example match what the code reads, add startup validation, and set safe defaults. |
+| [`agent-security-audit`](skills/security/agent-security-audit/SKILL.md) | Audit an AI agent setup for security risks: secrets in configs, over-broad permissions, risky hooks, untrusted MCP servers, and prompt-injection text in skills or agent files. |
+| [`secrets-guard`](skills/security/secrets-guard/SKILL.md) | Detect leaked secrets (API keys, tokens, passwords, private keys) in code, config and git history, and guide safe removal and rotation. |
+| [`dependency-upgrader`](skills/security/dependency-upgrader/SKILL.md) | Upgrade dependencies safely, including major versions, by reading changelogs, applying migrations, and verifying with tests. |
+| [`env-config-auditor`](skills/security/env-config-auditor/SKILL.md) | Audit environment configuration: make .env.example match what the code reads, add startup validation, and set safe defaults. |
 
 ### APIs, data & backend  `category:backend`
 
 | Skill | What it does |
 |---|---|
-| [`api-contract`](skills/api-contract/SKILL.md) | Design and keep HTTP APIs consistent with an OpenAPI contract: naming, errors, pagination, versioning, docs and contract tests. |
-| [`db-migration-safe`](skills/db-migration-safe/SKILL.md) | Write database schema migrations that are safe for production: zero-downtime steps, backfills, and a tested rollback. |
-| [`sql-query-optimizer`](skills/sql-query-optimizer/SKILL.md) | Diagnose and speed up slow SQL queries and ORM access patterns using EXPLAIN, indexes and query rewrites. |
-| [`error-handling-standard`](skills/error-handling-standard/SKILL.md) | Apply a consistent error handling, retry and structured logging standard across a codebase. |
+| [`api-contract`](skills/backend/api-contract/SKILL.md) | Design and keep HTTP APIs consistent with an OpenAPI contract: naming, errors, pagination, versioning, docs and contract tests. |
+| [`db-migration-safe`](skills/backend/db-migration-safe/SKILL.md) | Write database schema migrations that are safe for production: zero-downtime steps, backfills, and a tested rollback. |
+| [`sql-query-optimizer`](skills/backend/sql-query-optimizer/SKILL.md) | Diagnose and speed up slow SQL queries and ORM access patterns using EXPLAIN, indexes and query rewrites. |
+| [`error-handling-standard`](skills/backend/error-handling-standard/SKILL.md) | Apply a consistent error handling, retry and structured logging standard across a codebase. |
 
 ### AI / LLM apps  `category:ai`
 
 | Skill | What it does |
 |---|---|
-| [`rag-eval`](skills/rag-eval/SKILL.md) | Evaluate and regression-test retrieval-augmented generation (RAG) systems with a golden question set and retrieval and answer metrics. |
-| [`prompt-versioning`](skills/prompt-versioning/SKILL.md) | Manage LLM prompts as versioned files with tests, so prompt changes are reviewed and eval-gated like code. |
-| [`llm-cost-tracker`](skills/llm-cost-tracker/SKILL.md) | Track and reduce LLM token usage and cost: log usage per call, find expensive paths, and apply caching, smaller models and trimming. |
+| [`rag-eval`](skills/ai/rag-eval/SKILL.md) | Evaluate and regression-test retrieval-augmented generation (RAG) systems with a golden question set and retrieval and answer metrics. |
+| [`prompt-versioning`](skills/ai/prompt-versioning/SKILL.md) | Manage LLM prompts as versioned files with tests, so prompt changes are reviewed and eval-gated like code. |
+| [`llm-cost-tracker`](skills/ai/llm-cost-tracker/SKILL.md) | Track and reduce LLM token usage and cost: log usage per call, find expensive paths, and apply caching, smaller models and trimming. |
 
 ### Ship & operate  `category:ship`
 
 | Skill | What it does |
 |---|---|
-| [`dockerize`](skills/dockerize/SKILL.md) | Containerize an app with a lean, secure multi-stage Dockerfile, .dockerignore, compose file and healthchecks. |
-| [`ci-pipeline`](skills/ci-pipeline/SKILL.md) | Set up or fix a GitHub Actions CI pipeline: lint, type check, test, build, with caching and fast feedback. |
-| [`deploy-checklist`](skills/deploy-checklist/SKILL.md) | Run a pre-deploy and post-deploy checklist: readiness checks, smoke tests, monitoring and a rollback plan. |
-| [`readme-polish`](skills/readme-polish/SKILL.md) | Write or improve a README so a newcomer can understand, install and run the project in minutes. |
+| [`dockerize`](skills/ship/dockerize/SKILL.md) | Containerize an app with a lean, secure multi-stage Dockerfile, .dockerignore, compose file and healthchecks. |
+| [`ci-pipeline`](skills/ship/ci-pipeline/SKILL.md) | Set up or fix a GitHub Actions CI pipeline: lint, type check, test, build, with caching and fast feedback. |
+| [`deploy-checklist`](skills/ship/deploy-checklist/SKILL.md) | Run a pre-deploy and post-deploy checklist: readiness checks, smoke tests, monitoring and a rollback plan. |
+| [`readme-polish`](skills/ship/readme-polish/SKILL.md) | Write or improve a README so a newcomer can understand, install and run the project in minutes. |
+
+### YouTube & video  `category:youtube`
+
+| Skill | What it does |
+|---|---|
+| [`youtube-automation`](skills/youtube/youtube-automation/SKILL.md) | Automate YouTube Data API v3 / MCP workflows: staged uploads, metadata/thumbnail updates, playlists, analytics, and comment triage within quota limits. |
+| [`youtube-script-hooks`](skills/youtube/youtube-script-hooks/SKILL.md) | Write retention-focused YouTube scripts with scored hook archetypes, promise-to-payoff bridges, and 60-90s re-engagement beats. |
+| [`youtube-seo-packaging`](skills/youtube/youtube-seo-packaging/SKILL.md) | Pair titles and thumbnail text as a single promise, lint mobile truncation, write above-the-fold descriptions, 00:00 chapters, and tags. |
+| [`youtube-shorts-clipper`](skills/youtube/youtube-shorts-clipper/SKILL.md) | Extract 9:16 YouTube Shorts from long-form videos using Whisper word timestamps, FFmpeg crops, and safe-zone captions. |
+| [`youtube-transcript-research`](skills/youtube/youtube-transcript-research/SKILL.md) | Fetch transcripts, inspect playlists/channels, spot 2.5x+ outlier videos against channel medians, and produce timestamped briefs. |
+
+### Instagram & social  `category:instagram`
+
+| Skill | What it does |
+|---|---|
+| [`instagram-automation`](skills/instagram/instagram-automation/SKILL.md) | Automate Instagram Business/Creator accounts via Graph API: two-phase container publishing, status polling, insights, comments, and 25/24h quota checks. |
+| [`instagram-reels-script`](skills/instagram/instagram-reels-script/SKILL.md) | Script Reels with 3-second visual/verbal hooks, 140-160 WPM pacing, 9:16 safe-zone text placement, and save/share triggers. |
+| [`instagram-carousel-caption`](skills/instagram/instagram-carousel-caption/SKILL.md) | Structure 5-10 slide educational carousels and lint captions for mobile fold truncation, formatting, hashtags, and natural voice. |
+| [`instagram-growth-audit`](skills/instagram/instagram-growth-audit/SKILL.md) | Audit Instagram profile conversion and post performance (save rate, share rate, non-follower reach) to guide content decisions. |
+
+### Content & workflow automation  `category:automation`
+
+| Skill | What it does |
+|---|---|
+| [`content-repurposer`](skills/automation/content-repurposer/SKILL.md) | Turn one long-form video, podcast, or post into platform-native Shorts, Reels, carousels, X/LinkedIn threads, and newsletter blurbs. |
+| [`social-calendar-planner`](skills/automation/social-calendar-planner/SKILL.md) | Build realistic weekly/monthly publishing calendars around creator hours, content pillars, batching blocks, and approval gates. |
+| [`n8n-workflow-builder`](skills/automation/n8n-workflow-builder/SKILL.md) | Design and debug n8n workflows with webhook auth, idempotency keys, exponential retries, rate-limit batching, and error alerts. |
+| [`playwright-web-automation`](skills/automation/playwright-web-automation/SKILL.md) | Write deterministic Playwright browser automations with resilient role/label locators, saved auth state, and failure traces. |
 
 ## Agents
 
@@ -187,14 +215,15 @@ It exits with code 1 if it finds anything high severity, so it can fail CI. Run 
 ## Repo layout
 
 ```
-skills/<name>/SKILL.md     34 skills (flat, so every tool can find them)
-catalog.json               categories and install profiles
-agents/  commands/         subagents and slash commands
-rules/                     common, typescript, python, go
-hooks/                     SessionStart, Stop, PreCompact
-scripts/                   install.js, agent-guard.js, test.js
-statusline/  output-styles/  templates/
-docs/                      Skill Builder web app (GitHub Pages)
+skills/<category>/<name>/SKILL.md   47 skills organized by category (flattened on install)
+catalog.json                         categories and install profiles
+agents/  commands/                   subagents and slash commands
+rules/                               common, typescript, python, go
+hooks/                               SessionStart, Stop, PreCompact
+scripts/                             install.js, agent-guard.js, test.js
+statusline/  output-styles/          context meter and concise output style
+templates/                           AGENTS.md, CLAUDE.md, HANDOFF.md, VOICE.md
+docs/                                Skill Builder web app (GitHub Pages)
 ```
 
 ## Famous community skills
@@ -214,6 +243,9 @@ These are popular skills from other authors. They're linked here rather than cop
 | [Supabase agent skills](https://github.com/supabase/agent-skills) | Postgres best practices | `npx skills add supabase/agent-skills` |
 | [Trail of Bits skills](https://github.com/trailofbits/skills) | Security auditing and static analysis | `/plugin marketplace add trailofbits/skills` |
 | [Graphify](https://github.com/safishamsi/graphify) | Builds a knowledge-graph map of a large or legacy codebase | see repo |
+| [YouTube agent skills](https://github.com/Jakeschincariol/youtube-agent-skill) | 11 modular Claude skills for YouTube scripting, packaging, EDLs, and retention | `npx skills add Jakeschincariol/youtube-agent-skill` |
+| [Instagram agent skills](https://github.com/Jakeschincariol/instagram-agent-skill) | 13 modular skills for Reels hooks, carousels, caption linting, and audits | `npx skills add Jakeschincariol/instagram-agent-skill` |
+| [YouTube automation agent](https://github.com/darkzOGx/youtube-automation-agent) | Self-hosted end-to-end YouTube channel automation pipeline | see repo |
 
 Bigger directories: [awesome-agent-skills (VoltAgent)](https://github.com/VoltAgent/awesome-agent-skills), [antigravity-awesome-skills](https://github.com/sickn33/antigravity-awesome-skills), [skills.sh](https://skills.sh).
 
@@ -232,7 +264,7 @@ description: What it does AND when to use it. The agent reads only this until th
 
 ## Contributing
 
-1. Add `skills/<name>/SKILL.md`, or use the [Skill Builder](https://raghavog.github.io/agent-skills/).
+1. Add `skills/<category>/<name>/SKILL.md`, or use the [Skill Builder](https://raghavog.github.io/agent-skills/).
 2. Add the skill to a category in `catalog.json`.
 3. Run `npm test` and `npm run guard`.
 4. Open a PR.

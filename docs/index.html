@@ -158,7 +158,7 @@ code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:13px}
         <p><strong>Claude Code (one project):</strong> put it in <code>.claude/skills/<span class="nm">name</span>/</code> in the repo.</p>
         <p><strong>claude.ai:</strong> Settings → Capabilities → Skills → upload the zip.</p>
         <p><strong>Codex, Cursor, Gemini CLI, Antigravity:</strong> put it in that tool's skills folder, or paste the body into <code>AGENTS.md</code>.</p>
-        <p><strong>Share it:</strong> open a PR adding <code>skills/<span class="nm">name</span>/</code> to <a href="https://github.com/RaghavOG/agent-skills">agent-skills</a>.</p>
+        <p><strong>Share it:</strong> open a PR adding <code>skills/&lt;category&gt;/<span class="nm">name</span>/</code> to <a href="https://github.com/RaghavOG/agent-skills">agent-skills</a>.</p>
       </div>
       <div class="actions">
         <button type="button" class="primary" id="zipBtn">Download .zip</button>
@@ -173,8 +173,21 @@ code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:13px}
 
 <script>
 const $ = s => document.querySelector(s);
-const RAW = "https://raw.githubusercontent.com/RaghavOG/agent-skills/main/skills/";
-const REPO_SKILLS = ["engineering-loop", "handoff", "resume-from-handoff", "continuous-learning", "context-budget", "research-first", "agents-md-sync", "decision-log", "commit-craft", "pr-describer", "merge-conflict-resolver", "changelog-release", "repro-first", "log-detective", "flaky-test-hunter", "perf-profiler", "onboard-repo", "dead-code-sweeper", "legacy-refactor", "agent-security-audit", "secrets-guard", "dependency-upgrader", "env-config-auditor", "api-contract", "db-migration-safe", "sql-query-optimizer", "error-handling-standard", "rag-eval", "prompt-versioning", "llm-cost-tracker", "dockerize", "ci-pipeline", "deploy-checklist", "readme-polish"];
+const BASE_RAW = "https://raw.githubusercontent.com/RaghavOG/agent-skills/main/";
+const RAW = BASE_RAW + "skills/";
+const FALLBACK_CATEGORIES = {
+  workflow: { title: "Workflow & memory", skills: ["engineering-loop", "handoff", "resume-from-handoff", "continuous-learning", "context-budget", "research-first", "agents-md-sync", "decision-log"] },
+  git: { title: "Git & collaboration", skills: ["commit-craft", "pr-describer", "merge-conflict-resolver", "changelog-release"] },
+  debugging: { title: "Debugging & reliability", skills: ["repro-first", "log-detective", "flaky-test-hunter", "perf-profiler"] },
+  codebase: { title: "Codebase understanding", skills: ["onboard-repo", "dead-code-sweeper", "legacy-refactor"] },
+  security: { title: "Security & dependencies", skills: ["agent-security-audit", "secrets-guard", "dependency-upgrader", "env-config-auditor"] },
+  backend: { title: "APIs, data & backend", skills: ["api-contract", "db-migration-safe", "sql-query-optimizer", "error-handling-standard"] },
+  ai: { title: "AI / LLM apps", skills: ["rag-eval", "prompt-versioning", "llm-cost-tracker"] },
+  ship: { title: "Ship & operate", skills: ["dockerize", "ci-pipeline", "deploy-checklist", "readme-polish"] },
+  youtube: { title: "YouTube & video", skills: ["youtube-automation", "youtube-script-hooks", "youtube-seo-packaging", "youtube-shorts-clipper", "youtube-transcript-research"] },
+  instagram: { title: "Instagram & social", skills: ["instagram-automation", "instagram-reels-script", "instagram-carousel-caption", "instagram-growth-audit"] },
+  automation: { title: "Content & workflow automation", skills: ["content-repurposer", "social-calendar-planner", "n8n-workflow-builder", "playwright-web-automation"] }
+};
 const TEMPLATES = {
   workflow:{name:"my-workflow",desc:"Does X step by step. Use when the user asks to X, mentions Y, or when Z happens.",purpose:"Explain the goal and what a good result looks like.",steps:["Gather context: read the relevant files and run `git status`.","Do the main work in small, verifiable steps.","Verify: run tests or the command that proves it works.","Report the result in a few lines, including anything not verified."],rules:["Ask before destructive or irreversible actions.","Never invent commands or results."]},
   checklist:{name:"my-checklist",desc:"Runs a checklist before X. Use before X, when the user says check, verify, or ready to ship.",purpose:"Make sure nothing is missed before X.",steps:["[ ] Item one","[ ] Item two","[ ] Item three","Report which items passed, failed or were skipped."],rules:["Mark an item done only after checking it, not by assumption."]},
@@ -304,8 +317,22 @@ async function load(){
 
 function download(blob,fname){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fname;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 
+function renderRepoSkills(categories) {
+  const group = $("#repoSkills");
+  group.innerHTML = "";
+  for (const [cat, info] of Object.entries(categories)) {
+    for (const s of info.skills) {
+      const o = document.createElement("option");
+      o.value = `${cat}/${s}`;
+      o.textContent = `${cat}/${s}`;
+      group.append(o);
+    }
+  }
+}
+
 // wire up
-REPO_SKILLS.forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;$("#repoSkills").append(o)});
+renderRepoSkills(FALLBACK_CATEGORIES);
+fetch(BASE_RAW + "catalog.json").then(r => r.ok ? r.json() : null).then(c => { if (c && c.categories) renderRepoSkills(c.categories); }).catch(() => {});
 fields.forEach(f=>$("#"+f).addEventListener("input",update));
 document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const k=b.dataset.add;lists[k].push("");renderList(k);$("#"+k).lastChild.querySelector("input").focus();update()});
 $("#loadBtn").onclick=load;

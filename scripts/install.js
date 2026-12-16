@@ -26,6 +26,27 @@ const TARGETS = {
 const MANIFEST = ".agent-skills-manifest.json";
 const all = dir => fs.readdirSync(path.join(ROOT, dir)).map(f => f.replace(/\.md$/, ""));
 
+function buildSkillIndex() {
+  const map = new Map();
+  const skillsRoot = path.join(ROOT, "skills");
+  for (const entry of fs.readdirSync(skillsRoot, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const directSkill = path.join(skillsRoot, entry.name, "SKILL.md");
+    if (fs.existsSync(directSkill)) {
+      map.set(entry.name, path.join(skillsRoot, entry.name));
+      continue;
+    }
+    const catDir = path.join(skillsRoot, entry.name);
+    for (const sub of fs.readdirSync(catDir, { withFileTypes: true })) {
+      if (sub.isDirectory() && fs.existsSync(path.join(catDir, sub.name, "SKILL.md"))) {
+        map.set(sub.name, path.join(catDir, sub.name));
+      }
+    }
+  }
+  return map;
+}
+const skillIndex = buildSkillIndex();
+
 function resolveSelection() {
   const p = catalog.profiles[opt("profile", "standard")];
   if (!p) die(`Unknown profile. Use: ${Object.keys(catalog.profiles).join(", ")}`);
@@ -35,7 +56,7 @@ function resolveSelection() {
   for (const w of withs) {
     const [kind, name] = (w || "").split(":");
     if (kind === "category" && catalog.categories[name]) catalog.categories[name].skills.forEach(s => skills.add(s));
-    else if (kind === "skill" && fs.existsSync(path.join(ROOT, "skills", name))) skills.add(name);
+    else if (kind === "skill" && skillIndex.has(name)) skills.add(name);
     else if (kind === "rules" && fs.existsSync(path.join(ROOT, "rules", name))) rules.add(name);
     else die(`Unknown --with ${w}. Use category:<name>, skill:<name> or rules:<name>.`);
   }
@@ -61,9 +82,11 @@ function install() {
   if (!t) die(`Unknown target. Use: ${Object.keys(TARGETS).join(", ")}`);
   const sel = resolveSelection(), written = [], skipped = [];
   for (const s of sel.skills) {
+    const src = skillIndex.get(s);
+    if (!src) die(`Missing skill directory for "${s}"`);
     const dst = path.join(t.base, t.skills, s);
     if (fs.existsSync(dst) && !flag("force") && !owned(t).has(path.join(dst, "SKILL.md"))) { skipped.push(dst); continue; }
-    copyDir(path.join(ROOT, "skills", s), dst, written);
+    copyDir(src, dst, written);
   }
   if (t.agents) sel.agents.forEach(a => copyFile(path.join(ROOT, "agents", a + ".md"), path.join(t.base, t.agents, a + ".md"), written));
   if (t.commands) sel.commands.forEach(c => copyFile(path.join(ROOT, "commands", c + ".md"), path.join(t.base, t.commands, c + ".md"), written));

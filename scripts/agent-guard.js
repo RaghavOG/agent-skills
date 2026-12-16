@@ -11,7 +11,7 @@ const asJson = args.includes("--json");
 let roots = args.filter(a => !a.startsWith("--"));
 if (!roots.length) roots = [path.join(os.homedir(), ".claude"), process.cwd()];
 
-const AGENT_FILE = /(^|[\\/])(settings(\.local)?\.json|\.mcp\.json|mcp\.json|hooks\.json|SKILL\.md|AGENTS\.md|CLAUDE\.md|GEMINI\.md|\.cursorrules|[^\\/]+\.mdc)$|[\\/](agents|commands|hooks|skills|rules)[\\/][^\\/]+\.(md|js|mjs|cjs|sh|ps1|py|json)$/;
+const AGENT_FILE = /(^|[\\/])(settings(\.local)?\.json|\.mcp\.json|mcp\.json|hooks\.json|SKILL\.md|AGENTS\.md|CLAUDE\.md|GEMINI\.md|\.cursorrules|[^\\/]+\.mdc)$|[\\/](agents|commands|hooks|skills|rules)[\\/].*\.(md|js|mjs|cjs|sh|ps1|py|json)$/;
 const SKIP_DIR = new Set(["node_modules", ".git", ".next", "dist", "build", ".venv", "venv", "__pycache__", "projects", "todos", "shell-snapshots", "statsig", "plugins-cache", "file-history"]);
 
 const RULES = [
