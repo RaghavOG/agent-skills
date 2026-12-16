@@ -1,7 +1,7 @@
 {
   "name": "agent-skills",
   "version": "2.0.0",
-  "description": "64 practical agent skills for developers and creators: handoff between AI agents, git, debugging, security, frontend, backend, AI/MCP, SEO/copy, plus YouTube, Instagram, and workflow automation.",
+  "description": "67 practical agent skills for developers and creators: handoff between AI agents, git, debugging, security, frontend, backend, AI/MCP, SEO/GEO/AEO/copy, plus YouTube, Instagram, and workflow automation.",
   "author": { "name": "RaghavOG" },
   "repository": "https://github.com/RaghavOG/agent-skills",
   "license": "MIT",

@@ -12,7 +12,7 @@
     "ship": { "title": "Ship & operate", "skills": ["dockerize", "ci-pipeline", "deploy-checklist", "readme-polish"] },
     "youtube": { "title": "YouTube & video", "skills": ["youtube-automation", "youtube-script-hooks", "youtube-seo-packaging", "youtube-shorts-clipper", "youtube-transcript-research", "remotion-video"] },
     "instagram": { "title": "Instagram & social", "skills": ["instagram-automation", "instagram-reels-script", "instagram-carousel-caption", "instagram-growth-audit"] },
-    "marketing": { "title": "Growth, SEO & copy", "skills": ["seo-audit", "copywriting", "avoid-ai-writing"] },
+    "marketing": { "title": "Growth, SEO & copy", "skills": ["seo-audit", "seo-optimization", "geo-optimization", "aeo-optimization", "copywriting", "avoid-ai-writing"] },
     "automation": { "title": "Content & workflow automation", "skills": ["content-repurposer", "social-calendar-planner", "n8n-workflow-builder", "playwright-web-automation", "telegram-bot-builder", "whatsapp-cloud-api", "linkedin-automation"] }
   },
   "profiles": {

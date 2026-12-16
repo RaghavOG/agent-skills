@@ -12,7 +12,7 @@ plan -> test -> implement -> review -> verify -> remember -> improve
 
 | Included | Count | What it gives you |
 |---|---:|---|
-| Skills | 64 | Workflow, git, debugging, security, backend, frontend, AI/MCP, shipping, YouTube, Instagram, marketing, automation |
+| Skills | 67 | Workflow, git, debugging, security, backend, frontend, AI/MCP, shipping, YouTube, Instagram, SEO/GEO/AEO, automation |
 | Agents | 9 | Planner, architect, reviewers, build fixer, test writer, and more |
 | Commands | 8 | `/loop`, `/plan`, `/verify`, `/handoff`, `/resume`, `/learn`, `/audit`, `/new-skill` |
 | Rules | 4 packs | Always-on standards: common, TypeScript, Python, Go |
@@ -163,6 +163,9 @@ Pick one install path per tool. Don't use both the plugin and the installer for 
 | Skill | What it does |
 |---|---|
 | [`seo-audit`](skills/marketing/seo-audit/SKILL.md) | Audit websites for technical SEO, crawlability, indexation, Core Web Vitals, on-page structure, and structured data. |
+| [`seo-optimization`](skills/marketing/seo-optimization/SKILL.md) | Implement technical and on-page SEO: title/meta/OG tags, canonicals, XML sitemaps, robots.txt AI crawler rules, and Core Web Vitals. |
+| [`geo-optimization`](skills/marketing/geo-optimization/SKILL.md) | Optimize for Generative Engine Optimization (ChatGPT, Perplexity, Claude, Gemini, AI Overviews) via citable passages, entity authority, and `llms.txt`. |
+| [`aeo-optimization`](skills/marketing/aeo-optimization/SKILL.md) | Optimize for Answer Engine Optimization (featured snippets, PAA, voice search) via answer-first formatting and valid JSON-LD schema. |
 | [`copywriting`](skills/marketing/copywriting/SKILL.md) | Write clear, conversion-focused landing page and email copy anchored on audience pain, outcomes, and honest proof. |
 | [`avoid-ai-writing`](skills/marketing/avoid-ai-writing/SKILL.md) | Audit and rewrite prose to strip AI writing tells, filler transitions, and hype clichés while keeping facts exact. |
 
@@ -242,7 +245,7 @@ It exits with code 1 if it finds anything high severity, so it can fail CI. Run 
 ## Repo layout
 
 ```
-skills/<category>/<name>/SKILL.md   64 skills organized by category (flattened on install)
+skills/<category>/<name>/SKILL.md   67 skills organized by category (flattened on install)
 catalog.json                         categories and install profiles
 agents/  commands/                   subagents and slash commands
 rules/                               common, typescript, python, go
