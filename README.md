@@ -12,7 +12,7 @@ plan -> test -> implement -> review -> verify -> remember -> improve
 
 | Included | Count | What it gives you |
 |---|---:|---|
-| Skills | 47 | Workflow, git, debugging, security, backend, AI apps, shipping, YouTube, Instagram, automation |
+| Skills | 64 | Workflow, git, debugging, security, backend, frontend, AI/MCP, shipping, YouTube, Instagram, marketing, automation |
 | Agents | 9 | Planner, architect, reviewers, build fixer, test writer, and more |
 | Commands | 8 | `/loop`, `/plan`, `/verify`, `/handoff`, `/resume`, `/learn`, `/audit`, `/new-skill` |
 | Rules | 4 packs | Always-on standards: common, TypeScript, Python, Go |
@@ -105,6 +105,18 @@ Pick one install path per tool. Don't use both the plugin and the installer for 
 | [`db-migration-safe`](skills/backend/db-migration-safe/SKILL.md) | Write database schema migrations that are safe for production: zero-downtime steps, backfills, and a tested rollback. |
 | [`sql-query-optimizer`](skills/backend/sql-query-optimizer/SKILL.md) | Diagnose and speed up slow SQL queries and ORM access patterns using EXPLAIN, indexes and query rewrites. |
 | [`error-handling-standard`](skills/backend/error-handling-standard/SKILL.md) | Apply a consistent error handling, retry and structured logging standard across a codebase. |
+| [`postgres-best-practices`](skills/backend/postgres-best-practices/SKILL.md) | Optimize PostgreSQL schemas, composite/partial indexes, connection pooling, Row-Level Security (RLS), and lock-safe DDL. |
+| [`auth-implementation-patterns`](skills/backend/auth-implementation-patterns/SKILL.md) | Implement secure session/JWT/OIDC auth, RBAC, password hashing, SSRF guards, and API abuse protections. |
+
+### Frontend & UI  `category:frontend`
+
+| Skill | What it does |
+|---|---|
+| [`frontend-design`](skills/frontend/frontend-design/SKILL.md) | Design distinctive, production-grade web interfaces with intentional typography, color restraint, and cohesive layout. |
+| [`nextjs-best-practices`](skills/frontend/nextjs-best-practices/SKILL.md) | Apply Next.js App Router patterns: Server vs Client boundaries, caching/revalidation, Server Actions, and streaming. |
+| [`react-patterns`](skills/frontend/react-patterns/SKILL.md) | Write clean React/TypeScript components, custom hooks, derived state, and React 19 patterns without effect spaghetti. |
+| [`tailwind-patterns`](skills/frontend/tailwind-patterns/SKILL.md) | Configure Tailwind CSS v4 with CSS-first `@theme` tokens, OKLCH palettes, container queries, and clean utility composition. |
+| [`web-accessibility`](skills/frontend/web-accessibility/SKILL.md) | Audit and fix web UIs for WCAG 2.2 AA accessibility: semantic HTML, keyboard focus, contrast, and screen reader labels. |
 
 ### AI / LLM apps  `category:ai`
 
@@ -113,6 +125,9 @@ Pick one install path per tool. Don't use both the plugin and the installer for 
 | [`rag-eval`](skills/ai/rag-eval/SKILL.md) | Evaluate and regression-test retrieval-augmented generation (RAG) systems with a golden question set and retrieval and answer metrics. |
 | [`prompt-versioning`](skills/ai/prompt-versioning/SKILL.md) | Manage LLM prompts as versioned files with tests, so prompt changes are reviewed and eval-gated like code. |
 | [`llm-cost-tracker`](skills/ai/llm-cost-tracker/SKILL.md) | Track and reduce LLM token usage and cost: log usage per call, find expensive paths, and apply caching, smaller models and trimming. |
+| [`mcp-builder`](skills/ai/mcp-builder/SKILL.md) | Build Model Context Protocol (MCP) servers with focused tools, strict schemas, pagination, actionable errors, and Inspector checks. |
+| [`prompt-caching`](skills/ai/prompt-caching/SKILL.md) | Cut LLM latency and token cost using stable prefix KV caching (Anthropic, OpenAI, Gemini) and exact/semantic response caches. |
+| [`llm-evaluation`](skills/ai/llm-evaluation/SKILL.md) | Design and run systematic LLM evals with golden datasets, deterministic assertions, calibrated judge rubrics, and CI gates. |
 
 ### Ship & operate  `category:ship`
 
@@ -132,6 +147,7 @@ Pick one install path per tool. Don't use both the plugin and the installer for 
 | [`youtube-seo-packaging`](skills/youtube/youtube-seo-packaging/SKILL.md) | Pair titles and thumbnail text as a single promise, lint mobile truncation, write above-the-fold descriptions, 00:00 chapters, and tags. |
 | [`youtube-shorts-clipper`](skills/youtube/youtube-shorts-clipper/SKILL.md) | Extract 9:16 YouTube Shorts from long-form videos using Whisper word timestamps, FFmpeg crops, and safe-zone captions. |
 | [`youtube-transcript-research`](skills/youtube/youtube-transcript-research/SKILL.md) | Fetch transcripts, inspect playlists/channels, spot 2.5x+ outlier videos against channel medians, and produce timestamped briefs. |
+| [`remotion-video`](skills/youtube/remotion-video/SKILL.md) | Build programmatic React videos with Remotion: frame-driven animations, `Sequence` timing, word captions, and CLI rendering. |
 
 ### Instagram & social  `category:instagram`
 
@@ -142,6 +158,14 @@ Pick one install path per tool. Don't use both the plugin and the installer for 
 | [`instagram-carousel-caption`](skills/instagram/instagram-carousel-caption/SKILL.md) | Structure 5-10 slide educational carousels and lint captions for mobile fold truncation, formatting, hashtags, and natural voice. |
 | [`instagram-growth-audit`](skills/instagram/instagram-growth-audit/SKILL.md) | Audit Instagram profile conversion and post performance (save rate, share rate, non-follower reach) to guide content decisions. |
 
+### Growth, SEO & copy  `category:marketing`
+
+| Skill | What it does |
+|---|---|
+| [`seo-audit`](skills/marketing/seo-audit/SKILL.md) | Audit websites for technical SEO, crawlability, indexation, Core Web Vitals, on-page structure, and structured data. |
+| [`copywriting`](skills/marketing/copywriting/SKILL.md) | Write clear, conversion-focused landing page and email copy anchored on audience pain, outcomes, and honest proof. |
+| [`avoid-ai-writing`](skills/marketing/avoid-ai-writing/SKILL.md) | Audit and rewrite prose to strip AI writing tells, filler transitions, and hype clichés while keeping facts exact. |
+
 ### Content & workflow automation  `category:automation`
 
 | Skill | What it does |
@@ -150,6 +174,9 @@ Pick one install path per tool. Don't use both the plugin and the installer for 
 | [`social-calendar-planner`](skills/automation/social-calendar-planner/SKILL.md) | Build realistic weekly/monthly publishing calendars around creator hours, content pillars, batching blocks, and approval gates. |
 | [`n8n-workflow-builder`](skills/automation/n8n-workflow-builder/SKILL.md) | Design and debug n8n workflows with webhook auth, idempotency keys, exponential retries, rate-limit batching, and error alerts. |
 | [`playwright-web-automation`](skills/automation/playwright-web-automation/SKILL.md) | Write deterministic Playwright browser automations with resilient role/label locators, saved auth state, and failure traces. |
+| [`telegram-bot-builder`](skills/automation/telegram-bot-builder/SKILL.md) | Build Telegram bots with Telegraf, grammY, or aiogram: webhooks/polling, inline keyboards, rate-limit handling, and shutdown hooks. |
+| [`whatsapp-cloud-api`](skills/automation/whatsapp-cloud-api/SKILL.md) | Integrate the official Meta WhatsApp Business Cloud API with HMAC webhook verification, 24h session rules, and templates. |
+| [`linkedin-automation`](skills/automation/linkedin-automation/SKILL.md) | Automate LinkedIn publishing via official REST APIs: URN resolution, two-step image uploads, and approval-gated posts. |
 
 ## Agents
 
@@ -215,7 +242,7 @@ It exits with code 1 if it finds anything high severity, so it can fail CI. Run 
 ## Repo layout
 
 ```
-skills/<category>/<name>/SKILL.md   47 skills organized by category (flattened on install)
+skills/<category>/<name>/SKILL.md   64 skills organized by category (flattened on install)
 catalog.json                         categories and install profiles
 agents/  commands/                   subagents and slash commands
 rules/                               common, typescript, python, go

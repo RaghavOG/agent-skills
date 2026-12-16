@@ -6,12 +6,14 @@
     "debugging": { "title": "Debugging & reliability", "skills": ["repro-first", "log-detective", "flaky-test-hunter", "perf-profiler"] },
     "codebase": { "title": "Codebase understanding", "skills": ["onboard-repo", "dead-code-sweeper", "legacy-refactor"] },
     "security": { "title": "Security & dependencies", "skills": ["agent-security-audit", "secrets-guard", "dependency-upgrader", "env-config-auditor"] },
-    "backend": { "title": "APIs, data & backend", "skills": ["api-contract", "db-migration-safe", "sql-query-optimizer", "error-handling-standard"] },
-    "ai": { "title": "AI / LLM apps", "skills": ["rag-eval", "prompt-versioning", "llm-cost-tracker"] },
+    "backend": { "title": "APIs, data & backend", "skills": ["api-contract", "db-migration-safe", "sql-query-optimizer", "error-handling-standard", "postgres-best-practices", "auth-implementation-patterns"] },
+    "frontend": { "title": "Frontend & UI", "skills": ["frontend-design", "nextjs-best-practices", "react-patterns", "tailwind-patterns", "web-accessibility"] },
+    "ai": { "title": "AI / LLM apps", "skills": ["rag-eval", "prompt-versioning", "llm-cost-tracker", "mcp-builder", "prompt-caching", "llm-evaluation"] },
     "ship": { "title": "Ship & operate", "skills": ["dockerize", "ci-pipeline", "deploy-checklist", "readme-polish"] },
-    "youtube": { "title": "YouTube & video", "skills": ["youtube-automation", "youtube-script-hooks", "youtube-seo-packaging", "youtube-shorts-clipper", "youtube-transcript-research"] },
+    "youtube": { "title": "YouTube & video", "skills": ["youtube-automation", "youtube-script-hooks", "youtube-seo-packaging", "youtube-shorts-clipper", "youtube-transcript-research", "remotion-video"] },
     "instagram": { "title": "Instagram & social", "skills": ["instagram-automation", "instagram-reels-script", "instagram-carousel-caption", "instagram-growth-audit"] },
-    "automation": { "title": "Content & workflow automation", "skills": ["content-repurposer", "social-calendar-planner", "n8n-workflow-builder", "playwright-web-automation"] }
+    "marketing": { "title": "Growth, SEO & copy", "skills": ["seo-audit", "copywriting", "avoid-ai-writing"] },
+    "automation": { "title": "Content & workflow automation", "skills": ["content-repurposer", "social-calendar-planner", "n8n-workflow-builder", "playwright-web-automation", "telegram-bot-builder", "whatsapp-cloud-api", "linkedin-automation"] }
   },
   "profiles": {
     "minimal": { "categories": ["workflow"], "agents": ["planner", "code-reviewer"], "commands": ["handoff", "resume", "plan", "verify"], "rules": ["common"] },
